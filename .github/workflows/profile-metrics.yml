@@ -26,6 +26,7 @@ jobs:
       - name: Generate metrics SVG
         env:
           GITHUB_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/generate_metrics.py
 
       - name: Commit refreshed dashboard
