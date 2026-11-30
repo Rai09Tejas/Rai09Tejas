@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <sub>Public repositories and public activity only · refreshed daily by <a href="https://github.com/Rai09Tejas/Rai09Tejas/actions/workflows/profile-metrics.yml">GitHub Actions</a> · activity streaks use a rolling 90-day public-event window.</sub>
+  <sub>Repository metrics cover public repos; contribution totals follow GitHub's profile-visible calendar · refreshed daily by <a href="https://github.com/Rai09Tejas/Rai09Tejas/actions/workflows/profile-metrics.yml">GitHub Actions</a> · activity streaks use a rolling 90-day public-event window.</sub>
 </p>
 
 ---
