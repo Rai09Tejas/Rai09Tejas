@@ -16,7 +16,20 @@
   This profile is a portfolio, not a second CV. Start with a problem, follow the architecture, inspect the implementation, and look at the trade-offs. I want the code and the decisions around it to do the talking.
 </p>
 
+</p>
+
+## Development metrics
+
+<p align="center">
+  <img src="./profile/development-metrics.svg" width="100%" alt="GitHub development metrics: public stars, commits, pull requests, issues, language footprint and recent public activity" />
+</p>
+
+<p align="center">
+  <sub>Public repositories and public activity only · refreshed daily by <a href="https://github.com/Rai09Tejas/Rai09Tejas/actions/workflows/profile-metrics.yml">GitHub Actions</a> · activity streaks use a rolling 90-day public-event window.</sub>
+</p>
+
 ---
+
 
 ## Start here · Two builds worth opening
 
