@@ -19,7 +19,7 @@
 ## Development metrics
 
 <p align="center">
-  <img src="./profile/development-metrics.svg" width="100%" alt="GitHub development metrics: public stars, commits, pull requests, issues, language footprint and recent public activity" />
+  <img src="./profile/development-metrics.svg" width="100%" alt="GitHub development metrics: only positive repository statistics, language distribution and contribution activity; zero-valued metrics are hidden" />
 </p>
 
 <p align="center">
