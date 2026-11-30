@@ -291,7 +291,7 @@ def render_svg(stars, commits, prs, issues, contributions_ytd, repo_count, langu
     margin = 36
     usable_w = W - margin * 2
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" viewBox="0 0 {W} {{HEIGHT}}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="HEIGHT_TOKEN" viewBox="0 0 {W} HEIGHT_TOKEN" role="img" aria-labelledby="title desc">',
         '<title id="title">Tejas Rai — GitHub development metrics</title>',
         '<desc id="desc">A dynamic dashboard of positive GitHub repository statistics, language distribution and contribution activity. Empty metrics are omitted.</desc>',
         '<defs>',
@@ -464,8 +464,8 @@ def render_svg(stars, commits, prs, issues, contributions_ytd, repo_count, langu
     height = footer_y + 42
     # Replace the opening SVG's placeholder height and background height now
     # that the visible modules determine the final canvas size.
-    out[0] = out[0].replace("{{HEIGHT}}", str(height))
-    out[7] = rect(0, 0, W, height, PALETTE["bg"], rx=22, stroke=PALETTE["border"], sw=1.5)
+    out[0] = out[0].replace("HEIGHT_TOKEN", str(height))
+    out[8] = rect(0, 0, W, height, PALETTE["bg"], rx=22, stroke=PALETTE["border"], sw=1.5)
     out.append(f'<rect x="{margin}" y="{footer_y}" width="{usable_w}" height="1" fill="{PALETTE["border"]}"/>')
     out.append(text(margin, footer_y+27, f"Updated {updated_at.strftime('%d %b %Y · %H:%M %Z')}", size=10, color=PALETTE["muted"]))
     out.append(text(W-margin, footer_y+27, "Zero and unavailable metrics are hidden · positive metrics return automatically", size=9, color=PALETTE["muted"], anchor="end"))
