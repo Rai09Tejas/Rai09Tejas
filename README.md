@@ -16,8 +16,6 @@
   This profile is a portfolio, not a second CV. Start with a problem, follow the architecture, inspect the implementation, and look at the trade-offs. I want the code and the decisions around it to do the talking.
 </p>
 
-</p>
-
 ## Development metrics
 
 <p align="center">
