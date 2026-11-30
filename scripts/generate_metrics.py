@@ -286,133 +286,191 @@ def rect(x, y, width, height, fill, *, rx=12, stroke=None, sw=1):
 
 def render_svg(stars, commits, prs, issues, contributions_ytd, repo_count, languages, language_repo_count,
                daily, cutoff, today, updated_at, activity_source):
-    W, H = 1120, 760
+    """Render only positive metrics and let the remaining cards use the space."""
+    W = 1120
+    margin = 36
+    usable_w = W - margin * 2
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" viewBox="0 0 {W} {{HEIGHT}}" role="img" aria-labelledby="title desc">',
         '<title id="title">Tejas Rai — GitHub development metrics</title>',
-        '<desc id="desc">Public GitHub repository stars, commits, pull requests, issues, language footprint and a recent public activity heatmap with streak indicators.</desc>',
+        '<desc id="desc">A dynamic dashboard of positive GitHub repository statistics, language distribution and contribution activity. Empty metrics are omitted.</desc>',
         '<defs>',
         '<linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142A3B"/><stop offset="1" stop-color="#171A2A"/></linearGradient>',
         '<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#58A6FF"/><stop offset=".55" stop-color="#39C5BB"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>',
         '<filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
         '</defs>',
-        rect(0, 0, W, H, PALETTE["bg"], rx=22, stroke=PALETTE["border"], sw=1.5),
+        rect(0, 0, W, 760, PALETTE["bg"], rx=22, stroke=PALETTE["border"], sw=1.5),
         rect(1, 1, W-2, 7, "url(#accent)", rx=3),
         text(36, 52, "DEVELOPMENT METRICS", size=25, weight=750),
-        text(1083, 50, "PUBLIC GITHUB DATA", size=11, color=PALETTE["muted"], weight=700, anchor="end", letter="1.5"),
+        text(1083, 50, "LIVE PROFILE SNAPSHOT", size=11, color=PALETTE["muted"], weight=700, anchor="end", letter="1.5"),
         text(37, 82, "A live snapshot of code, collaboration and activity", size=13, color=PALETTE["muted"]),
     ]
 
+    # Only positive, available figures earn space in the dashboard.
+    candidates = [
+        ("PUBLIC STARS", stars, PALETTE["blue"], "Across public repositories"),
+        ("PUBLIC COMMITS", commits, PALETTE["cyan"], "Indexed public commit history"),
+        ("PULL REQUESTS", prs, PALETTE["violet"], "Public PRs opened"),
+        ("ISSUES", issues, PALETTE["coral"], "Public issues opened"),
+        ("CONTRIBUTIONS YTD", contributions_ytd, PALETTE["lime"], "GitHub profile calendar"),
+        ("PUBLIC REPOSITORIES", repo_count, PALETTE["blue"], "Non-forked repositories"),
+    ]
     kpis = [
-        ("PUBLIC STARS", stars, PALETTE["blue"], "Across non-forked public repositories"),
-        ("PUBLIC COMMITS", f"{commits:,}", PALETTE["cyan"], "Indexed public commit history"),
-        ("PULL REQUESTS", f"{prs:,}", PALETTE["violet"], "Public PRs opened"),
-        ("ISSUES", f"{issues:,}", PALETTE["coral"], "Public issues opened"),
-        ("CONTRIBUTIONS YTD", f"{contributions_ytd:,}" if contributions_ytd is not None else "—",
-         PALETTE["lime"], "GitHub profile calendar"),
+        (label, int(value), accent, detail)
+        for label, value, accent, detail in candidates
+        if isinstance(value, (int, float)) and value > 0
     ]
-    x0, gap, card_w, card_y, card_h = 36, 10, 202, 106, 112
-    for i, (label, value, accent, detail) in enumerate(kpis):
-        x = x0 + i * (card_w + gap)
-        out.append(rect(x, card_y, card_w, card_h, PALETTE["panel"], rx=13, stroke=PALETTE["border"]))
-        out.append(rect(x+15, card_y+16, 4, 29, accent, rx=2))
-        out.append(text(x+30, card_y+31, label, size=11, color=PALETTE["muted"], weight=700, letter="1.1"))
-        out.append(text(x+30, card_y+73, f"{value:,}" if isinstance(value, int) else value, size=30, weight=750))
-        out.append(text(x+30, card_y+96, detail, size=10, color=PALETTE["muted"]))
 
-    # Public activity heatmap.
-    hx, hy, hw, hh = 36, 242, 610, 280
-    out.append(rect(hx, hy, hw, hh, PALETTE["panel"], rx=14, stroke=PALETTE["border"]))
-    out.append(text(hx+22, hy+34, "PUBLIC DEVELOPMENT ACTIVITY", size=15, weight=700))
-    activity_subtitle = ("GitHub profile contribution calendar · last 90 days"
-                         if activity_source == "calendar"
-                         else "Visible public development events · last 90 days")
-    out.append(text(hx+22, hy+57, activity_subtitle, size=10, color=PALETTE["muted"]))
-    weekday_labels = [("Mon", 0), ("Wed", 2), ("Fri", 4)]
-    gx, gy, cell, step = hx+78, hy+92, 11, 15
-    for label, row in weekday_labels:
-        out.append(text(hx+22, gy+row*step+9, label, size=9, color=PALETTE["muted"]))
-    week_start = today - dt.timedelta(days=today.weekday()) - dt.timedelta(weeks=12)
-    max_count = max(daily.values(), default=1)
-    colors = [PALETTE["grid0"], PALETTE["grid1"], PALETTE["grid2"], PALETTE["grid3"], PALETTE["grid4"]]
-    for col in range(13):
-        for row in range(7):
-            day = week_start + dt.timedelta(days=col*7+row)
-            count = daily.get(day, 0)
-            if count == 0:
-                level = 0
+    card_y, card_h, card_gap = 106, 112, 12
+    if kpis:
+        count = len(kpis)
+        card_w = min(260, (usable_w - card_gap * (count - 1)) / count)
+        total_w = count * card_w + (count - 1) * card_gap
+        card_x0 = (W - total_w) / 2
+        for i, (label, value, accent, detail) in enumerate(kpis):
+            x = card_x0 + i * (card_w + card_gap)
+            out.append(rect(x, card_y, card_w, card_h, PALETTE["panel"], rx=13, stroke=PALETTE["border"]))
+            out.append(rect(x+15, card_y+16, 4, 29, accent, rx=2))
+            out.append(text(x+30, card_y+31, label, size=10, color=PALETTE["muted"], weight=700, letter="0.8"))
+            value_size = 29 if len(str(value)) < 8 else 24
+            out.append(text(x+30, card_y+73, f"{value:,}", size=value_size, weight=750))
+            out.append(text(x+30, card_y+96, detail, size=9, color=PALETTE["muted"]))
+        top_end = card_y + card_h
+    else:
+        top_end = 92
+
+    # A panel exists only when it has something meaningful to show.
+    activity_total = sum(int(v) for v in daily.values() if v > 0)
+    activity_available = activity_total > 0
+    language_total = sum(int(v) for v in languages.values() if v > 0)
+    language_available = language_total > 0
+    panels = []
+    if activity_available:
+        panels.append("activity")
+    if language_available:
+        panels.append("languages")
+
+    panel_gap = 16
+    panel_y = top_end + 24
+    panel_h = 280
+    if len(panels) == 2:
+        panel_w = (usable_w - panel_gap) / 2
+        panel_positions = [(margin, panel_w), (margin + panel_w + panel_gap, panel_w)]
+    elif len(panels) == 1:
+        panel_positions = [(margin, usable_w)]
+    else:
+        panel_positions = []
+
+    for panel_name, (px, pw) in zip(panels, panel_positions):
+        if panel_name == "activity":
+            out.append(rect(px, panel_y, pw, panel_h, PALETTE["panel"], rx=14, stroke=PALETTE["border"]))
+            out.append(text(px+22, panel_y+34, "CONTRIBUTION ACTIVITY", size=15, weight=700))
+            activity_subtitle = ("GitHub profile contribution calendar · last 90 days"
+                                 if activity_source == "calendar"
+                                 else "Visible public development events · last 90 days")
+            out.append(text(px+22, panel_y+57, activity_subtitle, size=10, color=PALETTE["muted"]))
+            weekday_labels = [("Mon", 0), ("Wed", 2), ("Fri", 4)]
+            if pw > 700:
+                cell, step = 18, 25
             else:
-                ratio = count / max_count
-                level = 1 if ratio <= .25 else 2 if ratio <= .5 else 3 if ratio <= .75 else 4
-            x, y = gx + col*step, gy + row*step
-            out.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{colors[level]}"><title>{esc(day.isoformat())}: {count} public development events</title></rect>')
-    months = []
-    for col in range(13):
-        day = week_start + dt.timedelta(days=col*7)
-        label = day.strftime("%b")
-        if not months or months[-1][1] != label:
-            months.append((col, label))
-    for col, label in months:
-        out.append(text(gx+col*step, gy-9, label, size=9, color=PALETTE["muted"]))
-    out.append(text(hx+22, hy+236, f"{sum(daily.values()):,} public development events observed", size=11, color=PALETTE["text"], weight=600))
-    activity_note = ("Profile-visible contribution counts; restricted contributions may be anonymised by GitHub."
-                     if activity_source == "calendar"
-                     else "Based on public events only; private activity is not included.")
-    out.append(text(hx+22, hy+257, activity_note, size=9, color=PALETTE["muted"]))
+                cell, step = 11, 15
+            grid_w = 13 * step
+            gx = px + (pw - grid_w) / 2 if pw > 700 else px + 78
+            gy = panel_y + 103
+            for label, row in weekday_labels:
+                out.append(text(px+22, gy+row*step+9, label, size=9, color=PALETTE["muted"]))
+            week_start = today - dt.timedelta(days=today.weekday()) - dt.timedelta(weeks=12)
+            max_count = max((int(v) for v in daily.values()), default=1)
+            colors = [PALETTE["grid0"], PALETTE["grid1"], PALETTE["grid2"], PALETTE["grid3"], PALETTE["grid4"]]
+            for col in range(13):
+                for row in range(7):
+                    day = week_start + dt.timedelta(days=col*7+row)
+                    count = int(daily.get(day, 0))
+                    if count <= 0:
+                        level = 0
+                    else:
+                        ratio = count / max_count
+                        level = 1 if ratio <= .25 else 2 if ratio <= .5 else 3 if ratio <= .75 else 4
+                    x, y = gx + col*step, gy + row*step
+                    out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{colors[level]}"><title>{esc(day.isoformat())}: {count} contributions</title></rect>')
+            months = []
+            for col in range(13):
+                day = week_start + dt.timedelta(days=col*7)
+                label = day.strftime("%b")
+                if not months or months[-1][1] != label:
+                    months.append((col, label))
+            for col, label in months:
+                out.append(text(gx+col*step, gy-9, label, size=9, color=PALETTE["muted"]))
+            out.append(text(px+22, panel_y+236, f"{activity_total:,} active contribution days/events counted", size=11, color=PALETTE["text"], weight=600))
+            activity_note = ("Profile-visible contribution counts; restricted contributions may be anonymised by GitHub."
+                             if activity_source == "calendar"
+                             else "Based on public events only; private activity is not included.")
+            out.append(text(px+22, panel_y+257, activity_note, size=9, color=PALETTE["muted"]))
 
-    # Languages panel.
-    lx, ly, lw, lh = 664, 242, 420, 280
-    out.append(rect(lx, ly, lw, lh, PALETTE["panel"], rx=14, stroke=PALETTE["border"]))
-    out.append(text(lx+22, ly+34, "LANGUAGE FOOTPRINT", size=15, weight=700))
-    out.append(text(lx+22, ly+57, f"Code bytes across {language_repo_count} public repositories", size=10, color=PALETTE["muted"]))
-    total_bytes = sum(languages.values())
-    top_langs = languages.most_common(6)
-    bar_x, bar_y, bar_w, bar_h = lx+22, ly+80, lw-44, 13
-    current_x = bar_x
-    if total_bytes > 0:
-        for lang, byte_count in top_langs:
-            width = bar_w * byte_count / total_bytes
-            color = LANGUAGE_COLORS.get(lang, "#7D8590")
-            out.append(f'<rect x="{current_x:.1f}" y="{bar_y}" width="{max(0,width):.1f}" height="{bar_h}" fill="{color}"><title>{esc(lang)}: {byte_count:,} bytes</title></rect>')
-            current_x += width
-    out.append(f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6" fill="none" stroke="{PALETTE["border"]}" stroke-width="1"/>')
-    legend_y = ly+127
-    for idx, (lang, count) in enumerate(top_langs):
-        col = idx % 2
-        row = idx // 2
-        x = lx+22+col*190
-        y = legend_y+row*38
-        color = LANGUAGE_COLORS.get(lang, "#7D8590")
-        pct = (count / total_bytes * 100) if total_bytes else 0
-        out.append(f'<circle cx="{x+5}" cy="{y-4}" r="4.5" fill="{color}"/>')
-        out.append(text(x+17, y, lang, size=11, color=PALETTE["text"], weight=600))
-        out.append(text(x+165, y, f"{pct:.1f}%", size=11, color=PALETTE["muted"], weight=650, anchor="end"))
-    if not top_langs:
-        out.append(text(lx+22, legend_y, "No public language data available", size=11, color=PALETTE["muted"]))
-    out.append(text(lx+22, ly+257, "Share is calculated by source-code bytes, not skill level.", size=9, color=PALETTE["muted"]))
+        elif panel_name == "languages":
+            out.append(rect(px, panel_y, pw, panel_h, PALETTE["panel"], rx=14, stroke=PALETTE["border"]))
+            out.append(text(px+22, panel_y+34, "LANGUAGE FOOTPRINT", size=15, weight=700))
+            out.append(text(px+22, panel_y+57, f"Code bytes across {language_repo_count} public repositories", size=10, color=PALETTE["muted"]))
+            top_langs = [(name, int(count)) for name, count in languages.most_common(6) if count > 0]
+            bar_x, bar_y, bar_w, bar_h = px+22, panel_y+80, pw-44, 13
+            current_x = bar_x
+            for lang, byte_count in top_langs:
+                width = bar_w * byte_count / language_total
+                color = LANGUAGE_COLORS.get(lang, "#7D8590")
+                out.append(f'<rect x="{current_x:.1f}" y="{bar_y}" width="{max(0,width):.1f}" height="{bar_h}" fill="{color}"><title>{esc(lang)}: {byte_count:,} bytes</title></rect>')
+                current_x += width
+            out.append(f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6" fill="none" stroke="{PALETTE["border"]}" stroke-width="1"/>')
+            legend_y = panel_y + 127
+            cols = 3 if pw > 700 else 2
+            col_w = (pw - 44) / cols
+            for idx, (lang, count) in enumerate(top_langs):
+                col = idx % cols
+                row = idx // cols
+                x = px+22+col*col_w
+                y = legend_y+row*38
+                color = LANGUAGE_COLORS.get(lang, "#7D8590")
+                pct = count / language_total * 100
+                out.append(f'<circle cx="{x+5:.1f}" cy="{y-4}" r="4.5" fill="{color}"/>')
+                out.append(text(x+17, y, lang, size=11, color=PALETTE["text"], weight=600))
+                out.append(text(x+col_w-4, y, f"{pct:.1f}%", size=11, color=PALETTE["muted"], weight=650, anchor="end"))
+            out.append(text(px+22, panel_y+257, "Share is based on source-code bytes, not skill level.", size=9, color=PALETTE["muted"]))
 
+    content_end = panel_y + panel_h if panels else top_end
+
+    # Positive streak figures are laid out evenly; zero streaks disappear.
     active_days, current_streak, longest_streak = streak_values(daily, today)
-    bottom_y, bottom_h = 544, 110
-    summary = [
-        ("ACTIVE DAYS", active_days, "with visible public development events", PALETTE["blue"]),
+    summary_candidates = [
+        ("ACTIVE DAYS", active_days, "days with recorded activity", PALETTE["blue"]),
         ("CURRENT STREAK", current_streak, "consecutive active days", PALETTE["cyan"]),
-        ("LONGEST STREAK", longest_streak, "within the observed 90-day window", PALETTE["violet"]),
+        ("LONGEST STREAK", longest_streak, "consecutive active days", PALETTE["violet"]),
     ]
-    summary_w, summary_gap = 338, 15
-    for i, (label, value, detail, accent) in enumerate(summary):
-        x = 36 + i*(summary_w+summary_gap)
-        out.append(rect(x, bottom_y, summary_w, bottom_h, "url(#topGlow)", rx=14, stroke=PALETTE["border"]))
-        out.append(text(x+20, bottom_y+30, label, size=10, color=PALETTE["muted"], weight=700, letter="1.2"))
-        out.append(text(x+20, bottom_y+75, value, size=32, color=accent, weight=750))
-        out.append(text(x+92, bottom_y+72, detail, size=10, color=PALETTE["muted"]))
+    summary = [item for item in summary_candidates if item[1] > 0]
+    if summary:
+        bottom_y, bottom_h, summary_gap = content_end + 20, 110, 15
+        summary_w = min(430, (usable_w - summary_gap * (len(summary)-1)) / len(summary))
+        total_w = len(summary)*summary_w + (len(summary)-1)*summary_gap
+        summary_x0 = (W-total_w)/2
+        for i, (label, value, detail, accent) in enumerate(summary):
+            x = summary_x0 + i*(summary_w+summary_gap)
+            out.append(rect(x, bottom_y, summary_w, bottom_h, "url(#topGlow)", rx=14, stroke=PALETTE["border"]))
+            out.append(text(x+20, bottom_y+30, label, size=10, color=PALETTE["muted"], weight=700, letter="1.2"))
+            out.append(text(x+20, bottom_y+75, f"{value:,}", size=32, color=accent, weight=750))
+            out.append(text(x+95, bottom_y+72, detail, size=10, color=PALETTE["muted"]))
+        content_end = bottom_y + bottom_h
+    else:
+        content_end = content_end
 
-    updated = updated_at.strftime("%d %b %Y · %H:%M %Z")
-    out.append(f'<rect x="36" y="681" width="1048" height="1" fill="{PALETTE["border"]}"/>')
-    out.append(text(36, 710, f"Updated {updated}", size=10, color=PALETTE["muted"]))
-    out.append(text(1084, 710, f"{repo_count} non-forked public repositories · GitHub profile visibility respected", size=10, color=PALETTE["muted"], anchor="end"))
+    footer_y = content_end + 28
+    height = footer_y + 42
+    # Replace the opening SVG's placeholder height and background height now
+    # that the visible modules determine the final canvas size.
+    out[0] = out[0].replace("{{HEIGHT}}", str(height))
+    out[7] = rect(0, 0, W, height, PALETTE["bg"], rx=22, stroke=PALETTE["border"], sw=1.5)
+    out.append(f'<rect x="{margin}" y="{footer_y}" width="{usable_w}" height="1" fill="{PALETTE["border"]}"/>')
+    out.append(text(margin, footer_y+27, f"Updated {updated_at.strftime('%d %b %Y · %H:%M %Z')}", size=10, color=PALETTE["muted"]))
+    out.append(text(W-margin, footer_y+27, "Zero and unavailable metrics are hidden · positive metrics return automatically", size=9, color=PALETTE["muted"], anchor="end"))
     out.append('</svg>')
     return "\n".join(out)
-
 
 def main():
     print(f"Collecting public GitHub data for {USER}…")
