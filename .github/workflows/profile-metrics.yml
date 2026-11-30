@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - ".github/workflows/profile-metrics.yml"
+      - "scripts/generate_metrics.py"
 
 permissions:
   contents: write
@@ -22,34 +23,15 @@ jobs:
       - name: Check out profile repository
         uses: actions/checkout@v4
 
-      - name: Generate GitHub activity card
-        uses: h1s97x/gh-readme-card@main
-        with:
-          card: user
-          params: >-
-            username=${{ github.repository_owner }}&theme=tokyonight&show_icons=true&hide_rank=true&include_all_commits=true&show=discussions_started,discussions_answered,prs_merged&number_format=long&disable_animations=true
-          path: profile/activity.svg
+      - name: Generate metrics SVG
+        env:
+          GITHUB_USER: ${{ github.repository_owner }}
+        run: python3 scripts/generate_metrics.py
 
-      - name: Generate language breakdown
-        uses: h1s97x/gh-readme-card@main
-        with:
-          card: langs
-          params: >-
-            username=${{ github.repository_owner }}&theme=tokyonight&layout=compact&langs_count=8&stats_format=percentages&size_weight=0.5&count_weight=0.5&card_width=460&disable_animations=true
-          path: profile/languages.svg
-
-      - name: Generate contribution streak
-        uses: DenverCoder1/github-readme-streak-stats@v1
-        with:
-          options: >-
-            user=${{ github.repository_owner }}&theme=tokyonight&background=1A1B27&border=30363D&stroke=30363D&ring=9ECE6A&fire=F7768E&currStreakNum=C0CAF5&sideNums=7AA2F7&currStreakLabel=9ECE6A&sideLabels=A9B1D6&dates=565F89&disable_animations=true&timezone=Europe%2FLondon&card_width=960&card_height=190
-          path: profile/streak.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Commit refreshed cards
+      - name: Commit refreshed dashboard
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git diff --staged --quiet || git commit -m "chore: refresh profile metrics"
+          git add profile/development-metrics.svg
+          git diff --staged --quiet || git commit -m "chore: refresh development metrics"
           git push
