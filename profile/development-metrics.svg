@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+<title id="title">Tejas Rai — GitHub development metrics</title>
+<desc id="desc">Public GitHub repository stars, commits, pull requests, issues, language footprint and a recent public activity heatmap with streak indicators.</desc>
+<defs>
+<linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142A3B"/><stop offset="1" stop-color="#171A2A"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#58A6FF"/><stop offset=".55" stop-color="#39C5BB"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+<filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="0" y="0" width="1120" height="760" rx="22" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+<rect x="1" y="1" width="1118" height="7" rx="3" fill="url(#accent)"/>
+<text x="36" y="52" font-size="25" fill="#E6EDF3" font-weight="750" text-anchor="start">DEVELOPMENT METRICS</text>
+<text x="1083" y="50" font-size="11" fill="#8B949E" font-weight="700" text-anchor="end" letter-spacing="1.5">PUBLIC GITHUB DATA</text>
+<text x="37" y="82" font-size="13" fill="#8B949E" font-weight="400" text-anchor="start">A live snapshot of code, collaboration and activity</text>
+<rect x="36" y="106" width="252" height="112" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<rect x="51" y="122" width="4" height="29" rx="2" fill="#58A6FF"/>
+<text x="66" y="137" font-size="11" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="1.1">PUBLIC STARS</text>
+<text x="66" y="179" font-size="30" fill="#E6EDF3" font-weight="750" text-anchor="start">2</text>
+<text x="66" y="202" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Across non-forked public repositories</text>
+<rect x="302" y="106" width="252" height="112" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<rect x="317" y="122" width="4" height="29" rx="2" fill="#39C5BB"/>
+<text x="332" y="137" font-size="11" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="1.1">PUBLIC COMMITS</text>
+<text x="332" y="179" font-size="30" fill="#E6EDF3" font-weight="750" text-anchor="start">394</text>
+<text x="332" y="202" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Indexed public commit history</text>
+<rect x="568" y="106" width="252" height="112" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<rect x="583" y="122" width="4" height="29" rx="2" fill="#A78BFA"/>
+<text x="598" y="137" font-size="11" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="1.1">PULL REQUESTS</text>
+<text x="598" y="179" font-size="30" fill="#E6EDF3" font-weight="750" text-anchor="start">0</text>
+<text x="598" y="202" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Public PRs opened</text>
+<rect x="834" y="106" width="252" height="112" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<rect x="849" y="122" width="4" height="29" rx="2" fill="#F28B82"/>
+<text x="864" y="137" font-size="11" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="1.1">ISSUES</text>
+<text x="864" y="179" font-size="30" fill="#E6EDF3" font-weight="750" text-anchor="start">1</text>
+<text x="864" y="202" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Public issues opened</text>
+<rect x="36" y="242" width="610" height="280" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="58" y="276" font-size="15" fill="#E6EDF3" font-weight="700" text-anchor="start">PUBLIC DEVELOPMENT ACTIVITY</text>
+<text x="58" y="299" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Observed public pushes, pull requests, issues and reviews · 90-day window</text>
+<text x="58" y="343" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Mon</text>
+<text x="58" y="373" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Wed</text>
+<text x="58" y="403" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Fri</text>
+<rect x="114" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-07: 0 public development events</title></rect>
+<rect x="114" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-08: 0 public development events</title></rect>
+<rect x="114" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-09: 0 public development events</title></rect>
+<rect x="114" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-10: 0 public development events</title></rect>
+<rect x="114" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-11: 0 public development events</title></rect>
+<rect x="114" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-12: 0 public development events</title></rect>
+<rect x="114" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-13: 0 public development events</title></rect>
+<rect x="129" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-14: 0 public development events</title></rect>
+<rect x="129" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-15: 0 public development events</title></rect>
+<rect x="129" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-16: 0 public development events</title></rect>
+<rect x="129" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-17: 0 public development events</title></rect>
+<rect x="129" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-18: 0 public development events</title></rect>
+<rect x="129" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-19: 0 public development events</title></rect>
+<rect x="129" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-20: 0 public development events</title></rect>
+<rect x="144" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-21: 0 public development events</title></rect>
+<rect x="144" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-22: 0 public development events</title></rect>
+<rect x="144" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-23: 0 public development events</title></rect>
+<rect x="144" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-24: 0 public development events</title></rect>
+<rect x="144" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-25: 0 public development events</title></rect>
+<rect x="144" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-26: 0 public development events</title></rect>
+<rect x="144" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-27: 0 public development events</title></rect>
+<rect x="159" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-28: 0 public development events</title></rect>
+<rect x="159" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-29: 0 public development events</title></rect>
+<rect x="159" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-09-30: 0 public development events</title></rect>
+<rect x="159" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-01: 0 public development events</title></rect>
+<rect x="159" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-02: 0 public development events</title></rect>
+<rect x="159" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-03: 0 public development events</title></rect>
+<rect x="159" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-04: 0 public development events</title></rect>
+<rect x="174" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-05: 0 public development events</title></rect>
+<rect x="174" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-06: 0 public development events</title></rect>
+<rect x="174" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-07: 0 public development events</title></rect>
+<rect x="174" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-08: 0 public development events</title></rect>
+<rect x="174" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-09: 0 public development events</title></rect>
+<rect x="174" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-10: 0 public development events</title></rect>
+<rect x="174" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-11: 0 public development events</title></rect>
+<rect x="189" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-12: 0 public development events</title></rect>
+<rect x="189" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-13: 0 public development events</title></rect>
+<rect x="189" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-14: 0 public development events</title></rect>
+<rect x="189" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-15: 0 public development events</title></rect>
+<rect x="189" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-16: 0 public development events</title></rect>
+<rect x="189" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-17: 0 public development events</title></rect>
+<rect x="189" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-18: 0 public development events</title></rect>
+<rect x="204" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-19: 0 public development events</title></rect>
+<rect x="204" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-20: 0 public development events</title></rect>
+<rect x="204" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-21: 0 public development events</title></rect>
+<rect x="204" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-22: 0 public development events</title></rect>
+<rect x="204" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-23: 0 public development events</title></rect>
+<rect x="204" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-24: 0 public development events</title></rect>
+<rect x="204" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-25: 0 public development events</title></rect>
+<rect x="219" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-26: 0 public development events</title></rect>
+<rect x="219" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-27: 0 public development events</title></rect>
+<rect x="219" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-28: 0 public development events</title></rect>
+<rect x="219" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-29: 0 public development events</title></rect>
+<rect x="219" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-30: 0 public development events</title></rect>
+<rect x="219" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-10-31: 0 public development events</title></rect>
+<rect x="219" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-01: 0 public development events</title></rect>
+<rect x="234" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-02: 0 public development events</title></rect>
+<rect x="234" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-03: 0 public development events</title></rect>
+<rect x="234" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-04: 0 public development events</title></rect>
+<rect x="234" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-05: 0 public development events</title></rect>
+<rect x="234" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-06: 0 public development events</title></rect>
+<rect x="234" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-07: 0 public development events</title></rect>
+<rect x="234" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-08: 0 public development events</title></rect>
+<rect x="249" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-09: 0 public development events</title></rect>
+<rect x="249" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-10: 0 public development events</title></rect>
+<rect x="249" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-11: 0 public development events</title></rect>
+<rect x="249" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-12: 0 public development events</title></rect>
+<rect x="249" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-13: 0 public development events</title></rect>
+<rect x="249" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-14: 0 public development events</title></rect>
+<rect x="249" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-15: 0 public development events</title></rect>
+<rect x="264" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-16: 0 public development events</title></rect>
+<rect x="264" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-17: 0 public development events</title></rect>
+<rect x="264" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-18: 0 public development events</title></rect>
+<rect x="264" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-19: 0 public development events</title></rect>
+<rect x="264" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-20: 0 public development events</title></rect>
+<rect x="264" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-21: 0 public development events</title></rect>
+<rect x="264" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-22: 0 public development events</title></rect>
+<rect x="279" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-23: 0 public development events</title></rect>
+<rect x="279" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-24: 0 public development events</title></rect>
+<rect x="279" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-25: 0 public development events</title></rect>
+<rect x="279" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-26: 0 public development events</title></rect>
+<rect x="279" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-27: 0 public development events</title></rect>
+<rect x="279" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-28: 0 public development events</title></rect>
+<rect x="279" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-29: 0 public development events</title></rect>
+<rect x="294" y="334" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-30: 0 public development events</title></rect>
+<rect x="294" y="349" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-01: 0 public development events</title></rect>
+<rect x="294" y="364" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-02: 0 public development events</title></rect>
+<rect x="294" y="379" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-03: 0 public development events</title></rect>
+<rect x="294" y="394" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-04: 0 public development events</title></rect>
+<rect x="294" y="409" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-05: 0 public development events</title></rect>
+<rect x="294" y="424" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-06: 0 public development events</title></rect>
+<text x="114" y="325" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Sep</text>
+<text x="174" y="325" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Oct</text>
+<text x="234" y="325" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Nov</text>
+<text x="58" y="478" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">0 public development events observed</text>
+<text x="58" y="499" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Heatmap is based on the public Events API, not private contribution data.</text>
+<rect x="664" y="242" width="420" height="280" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="686" y="276" font-size="15" fill="#E6EDF3" font-weight="700" text-anchor="start">LANGUAGE FOOTPRINT</text>
+<text x="686" y="299" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Code bytes across 23 public repositories</text>
+<rect x="686.0" y="322" width="86.9" height="13" fill="#E34C26"><title>HTML: 156,063 bytes</title></rect>
+<rect x="772.9" y="322" width="86.2" height="13" fill="#B07219"><title>Java: 154,738 bytes</title></rect>
+<rect x="859.1" y="322" width="70.3" height="13" fill="#00B4AB"><title>Dart: 126,130 bytes</title></rect>
+<rect x="929.4" y="322" width="39.4" height="13" fill="#F34B7D"><title>C++: 70,751 bytes</title></rect>
+<rect x="968.8" y="322" width="31.5" height="13" fill="#7D8590"><title>CMake: 56,525 bytes</title></rect>
+<rect x="1000.3" y="322" width="26.8" height="13" fill="#F1E05A"><title>JavaScript: 48,077 bytes</title></rect>
+<rect x="686" y="322" width="376" height="13" rx="6" fill="none" stroke="#30363D" stroke-width="1"/>
+<circle cx="691" cy="365" r="4.5" fill="#E34C26"/>
+<text x="703" y="369" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">HTML</text>
+<text x="851" y="369" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">23.1%</text>
+<circle cx="881" cy="365" r="4.5" fill="#B07219"/>
+<text x="893" y="369" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">Java</text>
+<text x="1041" y="369" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">22.9%</text>
+<circle cx="691" cy="403" r="4.5" fill="#00B4AB"/>
+<text x="703" y="407" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">Dart</text>
+<text x="851" y="407" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">18.7%</text>
+<circle cx="881" cy="403" r="4.5" fill="#F34B7D"/>
+<text x="893" y="407" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">C++</text>
+<text x="1041" y="407" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">10.5%</text>
+<circle cx="691" cy="441" r="4.5" fill="#7D8590"/>
+<text x="703" y="445" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">CMake</text>
+<text x="851" y="445" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">8.4%</text>
+<circle cx="881" cy="441" r="4.5" fill="#F1E05A"/>
+<text x="893" y="445" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">JavaScript</text>
+<text x="1041" y="445" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">7.1%</text>
+<text x="686" y="499" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Share is calculated by source-code bytes, not skill level.</text>
+<rect x="36" y="544" width="338" height="110" rx="14" fill="url(#topGlow)" stroke="#30363D" stroke-width="1"/>
+<text x="56" y="574" font-size="10" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="1.2">ACTIVE DAYS</text>
+<text x="56" y="619" font-size="32" fill="#58A6FF" font-weight="750" text-anchor="start">0</text>
+<text x="128" y="616" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">with visible public development events</text>
+<rect x="389" y="544" width="338" height="110" rx="14" fill="url(#topGlow)" stroke="#30363D" stroke-width="1"/>
+<text x="409" y="574" font-size="10" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="1.2">CURRENT STREAK</text>
+<text x="409" y="619" font-size="32" fill="#39C5BB" font-weight="750" text-anchor="start">0</text>
+<text x="481" y="616" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">consecutive active days</text>
+<rect x="742" y="544" width="338" height="110" rx="14" fill="url(#topGlow)" stroke="#30363D" stroke-width="1"/>
+<text x="762" y="574" font-size="10" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="1.2">LONGEST STREAK</text>
+<text x="762" y="619" font-size="32" fill="#A78BFA" font-weight="750" text-anchor="start">0</text>
+<text x="834" y="616" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">within the observed 90-day window</text>
+<rect x="36" y="681" width="1048" height="1" fill="#30363D"/>
+<text x="36" y="710" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Updated 30 Nov 2026 · 13:36 GMT</text>
+<text x="1084" y="710" font-size="10" fill="#8B949E" font-weight="400" text-anchor="end">23 non-forked public repositories · private activity excluded</text>
+</svg>
