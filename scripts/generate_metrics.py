@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate a public-only GitHub metrics dashboard as a self-contained SVG.
+"""Generate a GitHub profile metrics dashboard as a self-contained SVG.
 
-Uses the unauthenticated GitHub REST API so the figures intentionally describe
-public repositories and public activity only. No third-party image service or
-Python package is required.
+Repository, language, commit and PR figures use public GitHub REST data. The
+contribution calendar uses GitHub's profile-visible GraphQL contribution
+calendar through the workflow token; restricted contributions remain
+anonymised by GitHub. No third-party image service or Python package is needed.
 """
 from __future__ import annotations
 
@@ -135,6 +136,77 @@ def collect_languages(repos):
     return totals, len(selected)
 
 
+
+def collect_contribution_calendar():
+    """Read the profile-visible contribution calendar for the current year.
+
+    The workflow token is scoped to this profile repository. GitHub may expose
+    anonymised restricted contribution counts according to the account's
+    profile settings, but does not expose private repository names or content.
+    """
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        return None
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    from_utc = dt.datetime(now_utc.year, 1, 1, tzinfo=dt.timezone.utc)
+    query = """
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    payload = {
+        "query": query,
+        "variables": {
+            "login": USER,
+            "from": from_utc.isoformat().replace("+00:00", "Z"),
+            "to": now_utc.isoformat().replace("+00:00", "Z"),
+        },
+    }
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "Rai09Tejas-profile-metrics/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=25) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if result.get("errors"):
+            print("Contribution calendar unavailable; falling back to public events.")
+            return None
+        user = (result.get("data") or {}).get("user") or {}
+        collection = user.get("contributionsCollection") or {}
+        calendar = collection.get("contributionCalendar") or {}
+        if not calendar:
+            return None
+        daily = {}
+        for week in calendar.get("weeks", []):
+            for day in week.get("contributionDays", []):
+                day_date = dt.date.fromisoformat(day["date"])
+                daily[day_date] = int(day.get("contributionCount", 0))
+        total = int(calendar.get("totalContributions", 0))
+        return daily, total
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
+        print(f"Contribution calendar unavailable ({exc}); falling back to public events.")
+        return None
+
 def collect_events():
     today = dt.datetime.now(TZ).date()
     cutoff = today - dt.timedelta(days=89)
@@ -212,8 +284,8 @@ def rect(x, y, width, height, fill, *, rx=12, stroke=None, sw=1):
     return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{rx}" fill="{fill}"{extra}/>'
 
 
-def render_svg(stars, commits, prs, issues, repo_count, languages, language_repo_count,
-               daily, cutoff, today, updated_at):
+def render_svg(stars, commits, prs, issues, contributions_ytd, repo_count, languages, language_repo_count,
+               daily, cutoff, today, updated_at, activity_source):
     W, H = 1120, 760
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">',
@@ -236,8 +308,10 @@ def render_svg(stars, commits, prs, issues, repo_count, languages, language_repo
         ("PUBLIC COMMITS", f"{commits:,}", PALETTE["cyan"], "Indexed public commit history"),
         ("PULL REQUESTS", f"{prs:,}", PALETTE["violet"], "Public PRs opened"),
         ("ISSUES", f"{issues:,}", PALETTE["coral"], "Public issues opened"),
+        ("CONTRIBUTIONS YTD", f"{contributions_ytd:,}" if contributions_ytd is not None else "—",
+         PALETTE["lime"], "GitHub profile calendar"),
     ]
-    x0, gap, card_w, card_y, card_h = 36, 14, 252, 106, 112
+    x0, gap, card_w, card_y, card_h = 36, 10, 202, 106, 112
     for i, (label, value, accent, detail) in enumerate(kpis):
         x = x0 + i * (card_w + gap)
         out.append(rect(x, card_y, card_w, card_h, PALETTE["panel"], rx=13, stroke=PALETTE["border"]))
@@ -250,7 +324,10 @@ def render_svg(stars, commits, prs, issues, repo_count, languages, language_repo
     hx, hy, hw, hh = 36, 242, 610, 280
     out.append(rect(hx, hy, hw, hh, PALETTE["panel"], rx=14, stroke=PALETTE["border"]))
     out.append(text(hx+22, hy+34, "PUBLIC DEVELOPMENT ACTIVITY", size=15, weight=700))
-    out.append(text(hx+22, hy+57, "Observed public pushes, pull requests, issues and reviews · 90-day window", size=10, color=PALETTE["muted"]))
+    activity_subtitle = ("GitHub profile contribution calendar · last 90 days"
+                         if activity_source == "calendar"
+                         else "Visible public development events · last 90 days")
+    out.append(text(hx+22, hy+57, activity_subtitle, size=10, color=PALETTE["muted"]))
     weekday_labels = [("Mon", 0), ("Wed", 2), ("Fri", 4)]
     gx, gy, cell, step = hx+78, hy+92, 11, 15
     for label, row in weekday_labels:
@@ -278,7 +355,10 @@ def render_svg(stars, commits, prs, issues, repo_count, languages, language_repo
     for col, label in months:
         out.append(text(gx+col*step, gy-9, label, size=9, color=PALETTE["muted"]))
     out.append(text(hx+22, hy+236, f"{sum(daily.values()):,} public development events observed", size=11, color=PALETTE["text"], weight=600))
-    out.append(text(hx+22, hy+257, "Heatmap is based on the public Events API, not private contribution data.", size=9, color=PALETTE["muted"]))
+    activity_note = ("Profile-visible contribution counts; restricted contributions may be anonymised by GitHub."
+                     if activity_source == "calendar"
+                     else "Based on public events only; private activity is not included.")
+    out.append(text(hx+22, hy+257, activity_note, size=9, color=PALETTE["muted"]))
 
     # Languages panel.
     lx, ly, lw, lh = 664, 242, 420, 280
@@ -329,7 +409,7 @@ def render_svg(stars, commits, prs, issues, repo_count, languages, language_repo
     updated = updated_at.strftime("%d %b %Y · %H:%M %Z")
     out.append(f'<rect x="36" y="681" width="1048" height="1" fill="{PALETTE["border"]}"/>')
     out.append(text(36, 710, f"Updated {updated}", size=10, color=PALETTE["muted"]))
-    out.append(text(1084, 710, f"{repo_count} non-forked public repositories · private activity excluded", size=10, color=PALETTE["muted"], anchor="end"))
+    out.append(text(1084, 710, f"{repo_count} non-forked public repositories · GitHub profile visibility respected", size=10, color=PALETTE["muted"], anchor="end"))
     out.append('</svg>')
     return "\n".join(out)
 
@@ -342,10 +422,21 @@ def main():
     prs = search_count(f"author:{USER} type:pr")
     issues = search_count(f"author:{USER} type:issue")
     languages, language_repo_count = collect_languages(repos)
-    daily, cutoff, today = collect_events()
     now = dt.datetime.now(TZ)
-    svg = render_svg(stars, commits, prs, issues, len(repos), languages,
-                     language_repo_count, daily, cutoff, today, now)
+    contribution_data = collect_contribution_calendar()
+    if contribution_data:
+        daily_all, contributions_ytd = contribution_data
+        today = now.date()
+        cutoff = today - dt.timedelta(days=89)
+        daily = {day: count for day, count in daily_all.items() if cutoff <= day <= today}
+        activity_source = "calendar"
+    else:
+        daily, cutoff, today = collect_events()
+        contributions_ytd = None
+        activity_source = "events"
+
+    svg = render_svg(stars, commits, prs, issues, contributions_ytd, len(repos), languages,
+                     language_repo_count, daily, cutoff, today, now, activity_source)
     os.makedirs("profile", exist_ok=True)
     output_path = os.path.join("profile", "development-metrics.svg")
     with open(output_path, "w", encoding="utf-8") as handle:
@@ -353,7 +444,8 @@ def main():
     print(
         f"Wrote {output_path}: {len(repos)} public repos, {stars} stars, "
         f"{commits} public commits, {prs} PRs, {issues} issues, "
-        f"{len(languages)} languages, {sum(daily.values())} recent public events."
+        f"contributions_ytd={contributions_ytd}, {len(languages)} languages, "
+        f"{sum(daily.values())} recent activity points from {activity_source}."
     )
 
 
