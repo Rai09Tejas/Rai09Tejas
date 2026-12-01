@@ -19,7 +19,7 @@
 <rect x="248.0" y="106" width="200.0" height="112" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
 <rect x="263.0" y="122" width="4" height="29" rx="2" fill="#39C5BB"/>
 <text x="278.0" y="137" font-size="10" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="0.8">PUBLIC COMMITS</text>
-<text x="278.0" y="179" font-size="29" fill="#E6EDF3" font-weight="750" text-anchor="start">402</text>
+<text x="278.0" y="179" font-size="29" fill="#E6EDF3" font-weight="750" text-anchor="start">405</text>
 <text x="278.0" y="202" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Indexed public commit history</text>
 <rect x="460.0" y="106" width="200.0" height="112" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
 <rect x="475.0" y="122" width="4" height="29" rx="2" fill="#F28B82"/>
@@ -29,7 +29,7 @@
 <rect x="672.0" y="106" width="200.0" height="112" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
 <rect x="687.0" y="122" width="4" height="29" rx="2" fill="#B7D66D"/>
 <text x="702.0" y="137" font-size="10" fill="#8B949E" font-weight="700" text-anchor="start" letter-spacing="0.8">CONTRIBUTIONS YTD</text>
-<text x="702.0" y="179" font-size="29" fill="#E6EDF3" font-weight="750" text-anchor="start">22</text>
+<text x="702.0" y="179" font-size="29" fill="#E6EDF3" font-weight="750" text-anchor="start">23</text>
 <text x="702.0" y="202" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">GitHub profile calendar</text>
 <rect x="884.0" y="106" width="200.0" height="112" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
 <rect x="899.0" y="122" width="4" height="29" rx="2" fill="#58A6FF"/>
@@ -126,7 +126,7 @@
 <rect x="279.0" y="405.0" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-27: 0 contributions</title></rect>
 <rect x="279.0" y="420.0" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-28: 0 contributions</title></rect>
 <rect x="279.0" y="435.0" width="11" height="11" rx="2" fill="#21262D"><title>2026-11-29: 0 contributions</title></rect>
-<rect x="294.0" y="345.0" width="11" height="11" rx="2" fill="#39D353"><title>2026-11-30: 15 contributions</title></rect>
+<rect x="294.0" y="345.0" width="11" height="11" rx="2" fill="#39D353"><title>2026-11-30: 16 contributions</title></rect>
 <rect x="294.0" y="360.0" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-01: 0 contributions</title></rect>
 <rect x="294.0" y="375.0" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-02: 0 contributions</title></rect>
 <rect x="294.0" y="390.0" width="11" height="11" rx="2" fill="#21262D"><title>2026-12-03: 0 contributions</title></rect>
@@ -136,33 +136,33 @@
 <text x="114" y="336" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Sep</text>
 <text x="174" y="336" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Oct</text>
 <text x="234" y="336" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Nov</text>
-<text x="58" y="478" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">22 active contribution days/events counted</text>
+<text x="58" y="478" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">23 active contribution days/events counted</text>
 <text x="58" y="499" font-size="9" fill="#8B949E" font-weight="400" text-anchor="start">Profile-visible contribution counts; restricted contributions may be anonymised by GitHub.</text>
 <rect x="568.0" y="242" width="516.0" height="280" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
 <text x="590.0" y="276" font-size="15" fill="#E6EDF3" font-weight="700" text-anchor="start">LANGUAGE FOOTPRINT</text>
 <text x="590.0" y="299" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Code bytes across 23 public repositories</text>
-<rect x="590.0" y="322" width="109.1" height="13" fill="#E34C26"><title>HTML: 156,063 bytes</title></rect>
-<rect x="699.1" y="322" width="108.2" height="13" fill="#B07219"><title>Java: 154,738 bytes</title></rect>
-<rect x="807.3" y="322" width="88.2" height="13" fill="#00B4AB"><title>Dart: 126,130 bytes</title></rect>
-<rect x="895.5" y="322" width="49.5" height="13" fill="#F34B7D"><title>C++: 70,751 bytes</title></rect>
-<rect x="945.0" y="322" width="39.5" height="13" fill="#7D8590"><title>CMake: 56,525 bytes</title></rect>
-<rect x="984.5" y="322" width="33.6" height="13" fill="#F1E05A"><title>JavaScript: 48,077 bytes</title></rect>
+<rect x="590.0" y="322" width="108.0" height="13" fill="#E34C26"><title>HTML: 156,063 bytes</title></rect>
+<rect x="698.0" y="322" width="107.1" height="13" fill="#B07219"><title>Java: 154,738 bytes</title></rect>
+<rect x="805.1" y="322" width="87.3" height="13" fill="#00B4AB"><title>Dart: 126,130 bytes</title></rect>
+<rect x="892.4" y="322" width="49.0" height="13" fill="#F34B7D"><title>C++: 70,751 bytes</title></rect>
+<rect x="941.4" y="322" width="39.1" height="13" fill="#7D8590"><title>CMake: 56,525 bytes</title></rect>
+<rect x="980.5" y="322" width="33.3" height="13" fill="#F1E05A"><title>JavaScript: 48,077 bytes</title></rect>
 <rect x="590.0" y="322" width="472.0" height="13" rx="6" fill="none" stroke="#30363D" stroke-width="1"/>
 <circle cx="595.0" cy="365" r="4.5" fill="#E34C26"/>
 <text x="607.0" y="369" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">HTML</text>
-<text x="822.0" y="369" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">23.1%</text>
+<text x="822.0" y="369" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">22.9%</text>
 <circle cx="831.0" cy="365" r="4.5" fill="#B07219"/>
 <text x="843.0" y="369" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">Java</text>
-<text x="1058.0" y="369" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">22.9%</text>
+<text x="1058.0" y="369" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">22.7%</text>
 <circle cx="595.0" cy="403" r="4.5" fill="#00B4AB"/>
 <text x="607.0" y="407" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">Dart</text>
-<text x="822.0" y="407" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">18.7%</text>
+<text x="822.0" y="407" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">18.5%</text>
 <circle cx="831.0" cy="403" r="4.5" fill="#F34B7D"/>
 <text x="843.0" y="407" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">C++</text>
-<text x="1058.0" y="407" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">10.5%</text>
+<text x="1058.0" y="407" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">10.4%</text>
 <circle cx="595.0" cy="441" r="4.5" fill="#7D8590"/>
 <text x="607.0" y="445" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">CMake</text>
-<text x="822.0" y="445" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">8.4%</text>
+<text x="822.0" y="445" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">8.3%</text>
 <circle cx="831.0" cy="441" r="4.5" fill="#F1E05A"/>
 <text x="843.0" y="445" font-size="11" fill="#E6EDF3" font-weight="600" text-anchor="start">JavaScript</text>
 <text x="1058.0" y="445" font-size="11" fill="#8B949E" font-weight="650" text-anchor="end">7.1%</text>
@@ -180,6 +180,6 @@
 <text x="764.6666666666666" y="617" font-size="32" fill="#A78BFA" font-weight="750" text-anchor="start">2</text>
 <text x="839.6666666666666" y="614" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">consecutive active days</text>
 <rect x="36" y="680" width="1048" height="1" fill="#30363D"/>
-<text x="36" y="707" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Updated 30 Nov 2026 · 13:46 GMT</text>
+<text x="36" y="707" font-size="10" fill="#8B949E" font-weight="400" text-anchor="start">Updated 01 Dec 2026 · 21:12 GMT</text>
 <text x="1084" y="707" font-size="9" fill="#8B949E" font-weight="400" text-anchor="end">Zero and unavailable metrics are hidden · positive metrics return automatically</text>
 </svg>
